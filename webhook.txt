@@ -1,0 +1,22 @@
+import requests
+import json
+
+API_URL = "https://asia-south1.api.boltic.io/service/webhook/temporal/v1.0/6d64db39-d617-44f4-8dce-56f7a7b67385/workflows/execute/a5b82f3f-c5ca-4347-9c7f-5ae72c4b34c7"
+
+params = {}
+headers = {
+    "Content-Type": "application/json"
+}
+
+json_data = {}
+response = requests.post(
+    API_URL,
+    json=json_data, headers=headers
+)
+
+if response.status_code == 200:
+    api_response = response.json()
+else:
+    api_response = f"Request failed with status code {response.status_code}: {response.text}"
+
+print(api_response)

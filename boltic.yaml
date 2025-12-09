@@ -1,0 +1,13 @@
+app: "mini-julius-api"
+region: "asia-south1"
+
+build:
+  builtin: python
+  command: "pip install -r requirements.txt"
+
+
+entrypoint: "cd backend && uvicorn app.main:app --host 0.0.0.0 --port 8080"
+
+env:
+  PORT: "8080"
+  APP_ENV: "production"
